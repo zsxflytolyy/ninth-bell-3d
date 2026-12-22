@@ -249,10 +249,10 @@ function plant(x,z,s){b.cyl(x,.28*s,z,.3*s,.56*s,'#8a4a2c',0,null,12,.24*s);
  collide(x,z,.7*s,.7*s);}
 function lamp(x,z,col){b.cyl(x,1.0,z,.05,2.0,'#2c2c34',6);b.cyl(x,.05,z,.24,.1,'#2c2c34',6);
  b.cone(x,2.18,z,.34,.42,col,6);b.sph(x,2.02,z,.11,'#ffe9ae',6);collide(x,z,.5,.5);}
-function column(x,z,col){b.box(x,2.1,z,.55,4.2,.55,col,1);b.box(x,4.0,z,.8,.35,.8,col,1);b.box(x,.18,z,.8,.36,.8,col,1);collide(x,z,.7,.7);}
-function crate(x,z,s,ry){b.box(x,s/2,z,s,s,s,'#6b4d2c',2,{y:ry||0});collide(x,z,s,s);}
-function barrel(x,z){b.cyl(x,.5,z,.38,1.0,'#5a3d22',2,null,14,.34);
- b.torus(x,.78,z,.385,.025,'#2c2c34',6,{x:Math.PI/2});b.torus(x,.24,z,.385,.025,'#2c2c34',6,{x:Math.PI/2});collide(x,z,.8,.8);}
+function column(x,z,col){b.box(x,2.1,z,.38,4.2,.38,col,1);b.box(x,4.0,z,.55,.35,.55,col,1);b.box(x,.18,z,.55,.36,.55,col,1);for(const e of[-1,1]){b.box(x+e*.2,2.1,z,.025,3.35,.07,col,1);b.box(x,2.1,z+e*.2,.07,3.35,.025,col,1);}b.box(x,.44,z,.46,.08,.46,'#c9a44f',6);b.box(x,3.76,z,.46,.08,.46,'#c9a44f',6);b.box(x,4.22,z,.45,.12,.45,col,1);collide(x,z,.7,.7);}
+function crate(x,z,s,ry){ry=ry||0;const c=Math.cos(ry),sn=Math.sin(ry),L=(lx,ly,lz)=>[x+lx*c+lz*sn,ly,z-lx*sn+lz*c];let q;b.box(x,s/2,z,s*.62,s,s*.62,'#6b4d2c',2,{y:ry});for(const e of[-1,1]){for(const f of[-1,1]){q=L(e*(s*.31-.02),s/2,f*(s*.31-.02));b.box(q[0],q[1],q[2],.07,s+.02,.07,'#4e3728',2,{y:ry});}q=L(0,s-.05,e*(s*.31+.01));b.box(q[0],q[1],q[2],s*.62,.1,.035,'#543d26',2,{y:ry});q=L(0,.05,e*(s*.31+.01));b.box(q[0],q[1],q[2],s*.62,.1,.035,'#543d26',2,{y:ry});q=L(0,s/2,e*(s*.31+.012));b.box(q[0],q[1],q[2],s*.6,.035,.02,'#3d2c1c',2,{y:ry});}for(let i=0;i<5;i++){q=L(-s*.22+i*s*.11,s*.2+i*s*.15,s*.31+.015);b.box(q[0],q[1],q[2],s*.15,.11,.025,'#543d26',2,{y:ry});}collide(x,z,s,s);}
+function barrel(x,z){b.cyl(x,.5,z,.27,1.0,'#5a3d22',2,null,14,.24);for(let i=0;i<8;i++){const a=i/8*Math.PI*2;b.box(x+Math.cos(a)*.262,.5,z+Math.sin(a)*.262,.025,.96,.02,'#3d2a16',2,{y:-a});}b.cyl(x,.99,z,.23,.045,'#7a5a34',2,null,14);b.cyl(x,1.02,z,.05,.03,'#4e3728',2,null,10);
+ b.torus(x,.78,z,.272,.02,'#2c2c34',6,{x:Math.PI/2});b.torus(x,.5,z,.278,.018,'#3a3a44',6,{x:Math.PI/2});b.torus(x,.24,z,.272,.02,'#2c2c34',6,{x:Math.PI/2});collide(x,z,.8,.8);}
 function gearModel(x,y,z,R,col,ry){b.torus(x,y,z,R,R*.22,col,6,{y:ry||0});
  for(let i=0;i<8;i++){const a=i/8*Math.PI*2;
   b.box(x+Math.cos(a)*(R+R*.18),y+Math.sin(a)*(R+R*.18),z,R*.34,R*.34,R*.3,col,6,{z:a,y:ry||0});}
@@ -489,14 +489,14 @@ for(let i=0;i<4;i++)roomShell(i);
  collide(x+4.9,-.6,1.4,1.7);
  /* gold piles + coins */
  [[-3.4,3.9,1.5],[3.6,4.0,1.7],[0,4.45,1.2],[-4.7,1.9,1.0],[4.8,2.1,1.05]].forEach(function(g){
-  b.cone(x+g[0],g[2]*.32,g[1],g[2],g[2]*.64,'#c9973f',7);
-  for(let i=0;i<7;i++)b.cyl(x+g[0]+Math.sin(i*2.7)*g[2]*.7,.05,g[1]+Math.cos(i*2.7)*g[2]*.7,.13,.045,'#ffd76a',6,null,12);
+  b.cone(x+g[0],g[2]*.32,g[1],g[2]*.72,g[2]*.64,'#c9973f',7);b.cone(x+g[0]-g[2]*.3,g[2]*.2,g[1]+g[2]*.24,g[2]*.4,g[2]*.4,'#e0aa4a',7);b.cone(x+g[0]+g[2]*.32,g[2]*.16,g[1]-g[2]*.22,g[2]*.33,g[2]*.32,'#b9862f',7);for(let i=0;i<2;i++)b.sph(x+g[0]+Math.sin(i*1.9)*g[2]*.34,g[2]*(.34+i*.07),g[1]+Math.cos(i*1.9)*g[2]*.34,.05,['#7ee2a8','#e88bb0'][i],6);
+  for(let i=0;i<8;i++){b.cyl(x+g[0]+Math.sin(i*2.7)*g[2]*.55,.05,g[1]+Math.cos(i*2.7)*g[2]*.55,.09,.045,'#ffd76a',6,null,10);if(i<5)b.cyl(x+g[0]+Math.sin(i*2.7+.6)*g[2]*.32,g[2]*.3,g[1]+Math.cos(i*2.7+.6)*g[2]*.32,.07,.04,'#ffe9ae',6,null,10);}
   collide(x+g[0],g[1],g[2]*1.5,g[2]*1.5);});
  /* treasure chests */
  [[-2.2,-4.3,.3],[2.4,-4.35,-.25]].forEach(function(ch){
-  b.box(x+ch[0],.42,ch[1],1.35,.84,.85,'#4a2c14',2,{y:ch[2]});
-  b.cyl(x+ch[0],.84,ch[1],.43,1.35,'#5a3a1c',2,{z:Math.PI/2,y:ch[2]},14);
-  b.box(x+ch[0],.62,ch[1]+.45,.2,.3,.08,'#ffd76a',6,{y:ch[2]});
+  b.box(x+ch[0],.42,ch[1],.95,.84,.6,'#4a2c14',2,{y:ch[2]});
+  b.cyl(x+ch[0],.84,ch[1],.3,.95,'#5a3a1c',2,{z:Math.PI/2,y:ch[2]},14);
+  b.box(x+ch[0],.62,ch[1]+.32,.14,.3,.05,'#ffd76a',6,{y:ch[2]});for(const e of[-.3,.3]){const c=Math.cos(ch[2]),sn=Math.sin(ch[2]),bx=x+ch[0]+e*c,bz=ch[1]-e*sn;b.box(bx+sn*.31,.42,bz+c*.31,.09,.86,.03,'#2c2c34',6,{y:ch[2]});b.box(bx-sn*.31,.42,bz-c*.31,.09,.86,.03,'#2c2c34',6,{y:ch[2]});b.box(bx,1.1,bz,.09,.06,.38,'#2c2c34',6,{y:ch[2]});b.sph(bx+sn*.34,.78,bz+c*.34,.025,'#ffd76a',6);}b.torus(x+ch[0]+Math.sin(ch[2])*.36,.48,ch[1]+Math.cos(ch[2])*.36,.06,.016,'#c9a44f',6,{y:ch[2]});
   collide(x+ch[0],ch[1],1.5,1.0);});
  /* wall gears decor */
  gearModel(x-3.2,3.0,-4.85,.62,'#c9973f',0);gearModel(x+3.2,3.0,-4.85,.62,'#c9973f',0);
@@ -507,10 +507,10 @@ for(let i=0;i<4;i++)roomShell(i);
 /* ===== Density pass: each room fuller than the last (Xian: more objects, harder each level) ===== */
 function chair(x,z,ry,col){const c=Math.cos(ry),sn=Math.sin(ry);
  const L=(lx,ly,lz)=>[x+lx*c+lz*sn,ly,z-lx*sn+lz*c];let q;
- q=L(0,.46,0);b.box(q[0],q[1],q[2],.52,.08,.5,col||'#5a4632',2,{y:ry});
- q=L(0,.82,-.24);b.box(q[0],q[1],q[2],.52,.78,.07,col||'#5a4632',2,{y:ry});
- q=L(0,.98,-.24);b.box(q[0],q[1],q[2],.42,.1,.09,'#6e2438',8,{y:ry});
- for(const dx of[-.21,.21])for(const dz of[-.2,.2]){q=L(dx,.23,dz);b.box(q[0],q[1],q[2],.07,.46,.07,'#3d2c1c',2);}
+ q=L(0,.46,0);b.box(q[0],q[1],q[2],.36,.08,.35,col||'#5a4632',2,{y:ry});q=L(0,.525,.01);b.box(q[0],q[1],q[2],.31,.055,.3,'#6e2438',8,{y:ry});
+ q=L(0,.82,-.17);b.box(q[0],q[1],q[2],.36,.78,.05,col||'#5a4632',2,{y:ry});for(const dx of[-.1,0,.1]){q=L(dx,.82,-.14);b.box(q[0],q[1],q[2],.045,.66,.025,'#3d2c1c',2,{y:ry});}q=L(0,.82,-.135);b.box(q[0],q[1],q[2],.3,.06,.03,'#c9a44f',6,{y:ry});
+ q=L(0,.98,-.17);b.box(q[0],q[1],q[2],.3,.1,.06,'#6e2438',8,{y:ry});for(const dx of[-.16,.16]){q=L(dx,1.25,-.17);b.box(q[0],q[1],q[2],.06,.09,.06,'#c9a44f',6,{y:ry+.78});}
+ for(const dx of[-.15,.15])for(const dz of[-.14,.14]){q=L(dx,.23,dz);b.box(q[0],q[1],q[2],.05,.46,.05,'#3d2c1c',2);}q=L(0,.16,.14);b.box(q[0],q[1],q[2],.3,.04,.03,'#4e3728',2,{y:ry});for(const dx of[-.15,.15]){q=L(dx,.16,0);b.box(q[0],q[1],q[2],.03,.04,.28,'#4e3728',2,{y:ry});}
  collide(x,z,.62,.62);}
 function bookStack(x,y,z,n){const cols=['#7a3b36','#3d4f6e','#425c46','#8a6f3c','#5d4668'];
  for(let i=0;i<n;i++){const bx=x+((i*37)%10-5)/60,bz=z+((i*53)%10-5)/70,ry=(i%3-1)*.22;b.box(bx,y+.07+i*.13,bz,.26-((i*29)%3)*.025,.12,.19,cols[i%5],4,{y:ry});b.box(bx+Math.sin(ry)*.01,y+.07+i*.13,bz+Math.cos(ry)*.01,.23-((i*29)%3)*.025,.085,.17,'#e9dfc4',0,{y:ry});for(const fo of[-.07,0,.07])b.box(bx-Math.cos(ry)*.125+Math.sin(ry)*fo,y+.07+i*.13,bz+Math.sin(ry)*.125+Math.cos(ry)*fo,.025,.125,.02,'#c9a44f',6,{y:ry});}}
