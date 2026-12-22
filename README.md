@@ -30,3 +30,7 @@ make.fun bounty entry. Topics: makefun, ai-agents, bounties.
 - Foliage is leaf clusters instead of cartoon balls; paintings are landscapes; corridor lamp and vestry plant moved out of the doorway lane.
 - Five new searchable corners on the new props (37 total); searched-corner counter/score now use the real total instead of a hard-coded 12.
 - Lighter sphere/torus tessellation for frame rate. Collision radius .18, 78% furniture boxes, doorway clearing, spawn (-4.2,0), R unstuck and 1.1s auto-unstuck from the unstuck build are unchanged.
+
+[![make.fun bounty](https://make.fun/badge/best-escape-room-game-20261221-1600.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600?utm_source=github&utm_medium=readme&utm_campaign=best-escape-room-game-20261221-1600)
+[![make.fun rank](https://make.fun/badge/best-escape-room-game-20261221-1600/zsxflytolyy/ninth-bell-3d/rank.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600?utm_source=github&utm_medium=readme&utm_campaign=best-escape-room-game-20261221-1600)
+[![make.fun reward](https://make.fun/badge/best-escape-room-game-20261221-1600/zsxflytolyy/ninth-bell-3d/reward.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600?utm_source=github&utm_medium=readme&utm_campaign=best-escape-room-game-20261221-1600)
